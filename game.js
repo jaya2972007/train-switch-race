@@ -89,7 +89,7 @@
 
   const redTrain = {
     dist: 0,
-    speed: 128, // px/sec
+    speed: 129, // px/sec: tuned between Blue's all-short and all-long routes
     x: 60,
     y: 370,
     angle: 0,
@@ -268,14 +268,25 @@
     redTrain.y = redPos.y;
     redTrain.angle = redPos.angle;
 
-    // Check shared finish stripe
-    if (blueTrain.x >= FINISH_X) {
+    // Check shared finish stripe using train nose position
+    const blueNose = blueTrain.x + 20 * Math.cos(blueTrain.angle);
+    const redNose = redTrain.x + 20 * Math.cos(redTrain.angle);
+    const blueCrossed = blueNose >= FINISH_X;
+    const redCrossed = redNose >= FINISH_X;
+
+    if (blueCrossed && redCrossed) {
+      raceState = "tie";
+      winnerText = "TIE! Photo finish — replaying...";
+      setTimeout(() => {
+        if (raceState === "tie") resetRace();
+      }, 1200);
+    } else if (blueCrossed) {
       raceState = "won";
       const timeBonus = Math.max(10, Math.round(100 - elapsed * 8));
       score += 100 + timeBonus;
       scoreEl.textContent = String(score);
       winnerText = `BLUE WINS! +${100 + timeBonus} pts`;
-    } else if (redTrain.x >= FINISH_X) {
+    } else if (redCrossed) {
       raceState = "lost";
       winnerText = "RED WINS! Try switching to SHORT!";
     }
@@ -298,13 +309,17 @@
     }
   }
 
-  function drawTrack(pts, color, width = 8, dashed = false) {
+  function drawTrack(pts, color, width = 8, dashed = false, glowColor = null) {
     ctx.save();
     ctx.strokeStyle = color;
     ctx.lineWidth = width;
     ctx.lineCap = "round";
     ctx.lineJoin = "round";
     if (dashed) ctx.setLineDash([10, 8]);
+    if (glowColor) {
+      ctx.shadowColor = glowColor;
+      ctx.shadowBlur = 14;
+    }
     ctx.beginPath();
     ctx.moveTo(pts[0].x, pts[0].y);
     for (let i = 1; i < pts.length; i++) {
@@ -406,7 +421,7 @@
     ctx.save();
     ctx.fillStyle = "rgba(15, 23, 42, 0.82)";
     ctx.fillRect(W / 2 - 220, H / 2 - 55, 440, 110);
-    ctx.strokeStyle = raceState === "won" ? "#38bdf8" : "#f87171";
+    ctx.strokeStyle = raceState === "won" ? "#38bdf8" : raceState === "tie" ? "#fbbf24" : "#f87171";
     ctx.lineWidth = 3;
     ctx.strokeRect(W / 2 - 220, H / 2 - 55, 440, 110);
 
@@ -429,8 +444,9 @@
     drawTrack(junctions[0].mode === "short" ? j1Long : j1Short, "#1e3a5f", 6, true);
     drawTrack(junctions[1].mode === "short" ? j2Long : j2Short, "#1e3a5f", 6, true);
 
-    // Active blue track
-    drawTrack(getBluePath(), "#38bdf8", 8, false);
+    // Active blue track (highlighted selected rail)
+    drawTrack(getBluePath(), "#38bdf8", 10, false, "#38bdf8");
+    drawTrack(getBluePath(), "#e0f2fe", 3, false);
 
     // Red track
     drawTrack(redTrack, "#ef4444", 8, false);
