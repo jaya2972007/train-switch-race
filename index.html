@@ -116,12 +116,13 @@
     <div class="controls">
       <button id="j1Btn" title="Toggle Junction 1 (Key 1)">J1: LONG</button>
       <button id="j2Btn" title="Toggle Junction 2 (Key 2)">J2: LONG</button>
-      <button id="restartBtn" class="primary" title="Restart Race (Key R)">Restart</button>
+      <button id="continueBtn" class="primary" disabled title="Continue Race (Space / Enter)">Continue</button>
+      <button id="restartBtn" title="Restart Race (Key R)">Restart</button>
     </div>
   </div>
   <canvas id="gameCanvas" width="960" height="540"></canvas>
   <div class="hint">
-    Click switches on the blue track or press <kbd>1</kbd> / <kbd>2</kbd> to toggle <strong>Short</strong> vs <strong>Long</strong> junctions. Press <kbd>R</kbd> to restart.
+    Click levers or press <kbd>1</kbd> / <kbd>2</kbd> to switch tracks. Trains &amp; clock freeze at each junction—press <kbd>Space</kbd> or click <strong>Continue</strong> to proceed. <kbd>R</kbd> to restart.
   </div>
   <script src="game.js"></script>
 </body>
