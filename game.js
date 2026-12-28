@@ -2,6 +2,7 @@
   const canvas = document.getElementById("gameCanvas");
   const ctx = canvas.getContext("2d");
 
+  const levelEl = document.getElementById("levelVal");
   const scoreEl = document.getElementById("scoreVal");
   const timerEl = document.getElementById("timerVal");
   const j1Btn = document.getElementById("j1Btn");
@@ -14,9 +15,11 @@
   const FINISH_X = 860;
 
   // Game state
+  let level = 1;
+  let level2Unlocked = false;
   let score = 0;
   let elapsed = 0;
-  let raceState = "racing"; // "racing" | "decision" | "won" | "lost"
+  let raceState = "racing"; // "racing" | "decision" | "won" | "lost" | "tie"
   let decisionIndex = -1; // 0 for J1, 1 for J2
   let winnerText = "";
   let lastTime = performance.now();
@@ -160,7 +163,9 @@
     updateHudButtons();
   }
 
-  function resetRace() {
+  function resetRace(targetLevel = level) {
+    level = targetLevel;
+    levelEl.textContent = String(level);
     elapsed = 0;
     raceState = "racing";
     decisionIndex = -1;
@@ -173,11 +178,13 @@
     junctions[1].decided = false;
 
     blueTrain.dist = 0;
+    blueTrain.speed = level === 1 ? 145 : 165;
     blueTrain.x = 60;
     blueTrain.y = 190;
     blueTrain.angle = 0;
 
     redTrain.dist = 0;
+    redTrain.speed = level === 1 ? 129 : 148;
     redTrain.x = 60;
     redTrain.y = 370;
     redTrain.angle = 0;
@@ -204,8 +211,12 @@
   });
 
   canvas.addEventListener("click", (e) => {
-    if (raceState === "won" || raceState === "lost") {
-      resetRace();
+    if (raceState === "won") {
+      resetRace(level === 1 && level2Unlocked ? 2 : level);
+      return;
+    }
+    if (raceState === "lost" || raceState === "tie") {
+      resetRace(level);
       return;
     }
     const rect = canvas.getBoundingClientRect();
@@ -285,10 +296,15 @@
       const timeBonus = Math.max(10, Math.round(100 - elapsed * 8));
       score += 100 + timeBonus;
       scoreEl.textContent = String(score);
-      winnerText = `BLUE WINS! +${100 + timeBonus} pts`;
+      if (level === 1 && !level2Unlocked) {
+        level2Unlocked = true;
+        winnerText = `BLUE WINS! Level 2 Unlocked! (+${100 + timeBonus} pts)`;
+      } else {
+        winnerText = `BLUE WINS! +${100 + timeBonus} pts`;
+      }
     } else if (redCrossed) {
       raceState = "lost";
-      winnerText = "RED WINS! Try switching to SHORT!";
+      winnerText = "RED WINS! Two detours—Retry!";
     }
   }
 
@@ -409,7 +425,7 @@
       ctx.fillStyle = "#fbbf24";
       ctx.font = "bold 16px system-ui, sans-serif";
       ctx.textAlign = "center";
-      ctx.fillText(`JUNCTION ${jNum} DECISION — TRAINS & CLOCK FROZEN`, W / 2, H - 64);
+      ctx.fillText(`JUNCTION ${jNum} DECISION — TIMER PAUSED (NO PENALTY)`, W / 2, H - 64);
 
       ctx.fillStyle = "#e2e8f0";
       ctx.font = "13px system-ui, sans-serif";
@@ -432,7 +448,13 @@
 
     ctx.fillStyle = "#94a3b8";
     ctx.font = "14px system-ui, sans-serif";
-    ctx.fillText("Click anywhere or press R to race again", W / 2, H / 2 + 26);
+    const subText =
+      raceState === "won" && level === 1 && level2Unlocked
+        ? "Click anywhere to start Level 2, or press R to replay Level 1"
+        : raceState === "lost"
+        ? "Click anywhere or press R to Retry"
+        : "Click anywhere or press R to race again";
+    ctx.fillText(subText, W / 2, H / 2 + 26);
     ctx.restore();
   }
 
