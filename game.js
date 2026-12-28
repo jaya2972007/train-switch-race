@@ -7,6 +7,7 @@
   const timerEl = document.getElementById("timerVal");
   const l1Btn = document.getElementById("l1Btn");
   const l2Btn = document.getElementById("l2Btn");
+  const l3Btn = document.getElementById("l3Btn");
   const j1Btn = document.getElementById("j1Btn");
   const j2Btn = document.getElementById("j2Btn");
   const j3Btn = document.getElementById("j3Btn");
@@ -20,6 +21,7 @@
   // Game state
   let level = 1;
   let level2Unlocked = false;
+  let level3Unlocked = false;
   let score = 0;
   let elapsed = 0;
   let raceState = "racing"; // "racing" | "decision" | "won" | "lost" | "tie"
@@ -89,6 +91,40 @@
         { type: "straight", pts: [{ x: 770, y: 190 }, { x: 900, y: 190 }] },
       ],
     },
+    3: {
+      pauses: false,
+      blueSpeed: 185,
+      redSpeed: 168,
+      junctions: [
+        { id: 1, x: 160, y: 190 },
+        { id: 2, x: 400, y: 190 },
+        { id: 3, x: 640, y: 190 },
+      ],
+      segments: [
+        { type: "straight", pts: [{ x: 60, y: 190 }, { x: 160, y: 190 }] },
+        {
+          type: "turnout",
+          jIndex: 0,
+          short: [{ x: 160, y: 190 }, { x: 290, y: 190 }],
+          long: [{ x: 160, y: 190 }, { x: 190, y: 95 }, { x: 260, y: 95 }, { x: 290, y: 190 }],
+        },
+        { type: "straight", pts: [{ x: 290, y: 190 }, { x: 400, y: 190 }] },
+        {
+          type: "turnout",
+          jIndex: 1,
+          short: [{ x: 400, y: 190 }, { x: 530, y: 190 }],
+          long: [{ x: 400, y: 190 }, { x: 430, y: 95 }, { x: 500, y: 95 }, { x: 530, y: 190 }],
+        },
+        { type: "straight", pts: [{ x: 530, y: 190 }, { x: 640, y: 190 }] },
+        {
+          type: "turnout",
+          jIndex: 2,
+          short: [{ x: 640, y: 190 }, { x: 770, y: 190 }],
+          long: [{ x: 640, y: 190 }, { x: 670, y: 95 }, { x: 740, y: 95 }, { x: 770, y: 190 }],
+        },
+        { type: "straight", pts: [{ x: 770, y: 190 }, { x: 900, y: 190 }] },
+      ],
+    },
   };
 
   let junctions = [];
@@ -122,6 +158,40 @@
     x: 60,
     y: 190,
     angle: 0,
+    3: {
+      pauses: false,
+      blueSpeed: 185,
+      redSpeed: 168,
+      junctions: [
+        { id: 1, x: 160, y: 190 },
+        { id: 2, x: 400, y: 190 },
+        { id: 3, x: 640, y: 190 },
+      ],
+      segments: [
+        { type: "straight", pts: [{ x: 60, y: 190 }, { x: 160, y: 190 }] },
+        {
+          type: "turnout",
+          jIndex: 0,
+          short: [{ x: 160, y: 190 }, { x: 290, y: 190 }],
+          long: [{ x: 160, y: 190 }, { x: 190, y: 95 }, { x: 260, y: 95 }, { x: 290, y: 190 }],
+        },
+        { type: "straight", pts: [{ x: 290, y: 190 }, { x: 400, y: 190 }] },
+        {
+          type: "turnout",
+          jIndex: 1,
+          short: [{ x: 400, y: 190 }, { x: 530, y: 190 }],
+          long: [{ x: 400, y: 190 }, { x: 430, y: 95 }, { x: 500, y: 95 }, { x: 530, y: 190 }],
+        },
+        { type: "straight", pts: [{ x: 530, y: 190 }, { x: 640, y: 190 }] },
+        {
+          type: "turnout",
+          jIndex: 2,
+          short: [{ x: 640, y: 190 }, { x: 770, y: 190 }],
+          long: [{ x: 640, y: 190 }, { x: 670, y: 95 }, { x: 740, y: 95 }, { x: 770, y: 190 }],
+        },
+        { type: "straight", pts: [{ x: 770, y: 190 }, { x: 900, y: 190 }] },
+      ],
+    },
   };
 
   const redTrain = {
@@ -130,6 +200,40 @@
     x: 60,
     y: 370,
     angle: 0,
+    3: {
+      pauses: false,
+      blueSpeed: 185,
+      redSpeed: 168,
+      junctions: [
+        { id: 1, x: 160, y: 190 },
+        { id: 2, x: 400, y: 190 },
+        { id: 3, x: 640, y: 190 },
+      ],
+      segments: [
+        { type: "straight", pts: [{ x: 60, y: 190 }, { x: 160, y: 190 }] },
+        {
+          type: "turnout",
+          jIndex: 0,
+          short: [{ x: 160, y: 190 }, { x: 290, y: 190 }],
+          long: [{ x: 160, y: 190 }, { x: 190, y: 95 }, { x: 260, y: 95 }, { x: 290, y: 190 }],
+        },
+        { type: "straight", pts: [{ x: 290, y: 190 }, { x: 400, y: 190 }] },
+        {
+          type: "turnout",
+          jIndex: 1,
+          short: [{ x: 400, y: 190 }, { x: 530, y: 190 }],
+          long: [{ x: 400, y: 190 }, { x: 430, y: 95 }, { x: 500, y: 95 }, { x: 530, y: 190 }],
+        },
+        { type: "straight", pts: [{ x: 530, y: 190 }, { x: 640, y: 190 }] },
+        {
+          type: "turnout",
+          jIndex: 2,
+          short: [{ x: 640, y: 190 }, { x: 770, y: 190 }],
+          long: [{ x: 640, y: 190 }, { x: 670, y: 95 }, { x: 740, y: 95 }, { x: 770, y: 190 }],
+        },
+        { type: "straight", pts: [{ x: 770, y: 190 }, { x: 900, y: 190 }] },
+      ],
+    },
   };
 
   function polylineLength(pts) {
@@ -152,7 +256,41 @@
           x: pts[i - 1].x + dx * t,
           y: pts[i - 1].y + dy * t,
           angle: Math.atan2(dy, dx),
-        };
+          3: {
+      pauses: false,
+      blueSpeed: 185,
+      redSpeed: 168,
+      junctions: [
+        { id: 1, x: 160, y: 190 },
+        { id: 2, x: 400, y: 190 },
+        { id: 3, x: 640, y: 190 },
+      ],
+      segments: [
+        { type: "straight", pts: [{ x: 60, y: 190 }, { x: 160, y: 190 }] },
+        {
+          type: "turnout",
+          jIndex: 0,
+          short: [{ x: 160, y: 190 }, { x: 290, y: 190 }],
+          long: [{ x: 160, y: 190 }, { x: 190, y: 95 }, { x: 260, y: 95 }, { x: 290, y: 190 }],
+        },
+        { type: "straight", pts: [{ x: 290, y: 190 }, { x: 400, y: 190 }] },
+        {
+          type: "turnout",
+          jIndex: 1,
+          short: [{ x: 400, y: 190 }, { x: 530, y: 190 }],
+          long: [{ x: 400, y: 190 }, { x: 430, y: 95 }, { x: 500, y: 95 }, { x: 530, y: 190 }],
+        },
+        { type: "straight", pts: [{ x: 530, y: 190 }, { x: 640, y: 190 }] },
+        {
+          type: "turnout",
+          jIndex: 2,
+          short: [{ x: 640, y: 190 }, { x: 770, y: 190 }],
+          long: [{ x: 640, y: 190 }, { x: 670, y: 95 }, { x: 740, y: 95 }, { x: 770, y: 190 }],
+        },
+        { type: "straight", pts: [{ x: 770, y: 190 }, { x: 900, y: 190 }] },
+      ],
+    },
+  };
       }
       remaining -= segLen;
     }
@@ -175,6 +313,9 @@
     l2Btn.disabled = !level2Unlocked;
     l2Btn.style.opacity = level2Unlocked ? "1" : "0.5";
     l2Btn.style.borderColor = level === 2 ? "#38bdf8" : "#475569";
+    l3Btn.disabled = !level3Unlocked;
+    l3Btn.style.opacity = level3Unlocked ? "1" : "0.5";
+    l3Btn.style.borderColor = level === 3 ? "#38bdf8" : "#475569";
 
     const jBtns = [j1Btn, j2Btn, j3Btn];
     for (let i = 0; i < jBtns.length; i++) {
@@ -242,6 +383,9 @@
   l2Btn.addEventListener("click", () => {
     if (level2Unlocked) resetRace(2);
   });
+  l3Btn.addEventListener("click", () => {
+    if (level3Unlocked) resetRace(3);
+  });
   j1Btn.addEventListener("click", () => toggleJunction(0));
   j2Btn.addEventListener("click", () => toggleJunction(1));
   j3Btn.addEventListener("click", () => toggleJunction(2));
@@ -262,7 +406,9 @@
 
   canvas.addEventListener("click", (e) => {
     if (raceState === "won") {
-      resetRace(level === 1 && level2Unlocked ? 2 : level);
+      if (level === 1 && level2Unlocked) resetRace(2);
+      else if (level === 2 && level3Unlocked) resetRace(3);
+      else resetRace(level);
       return;
     }
     if (raceState === "lost" || raceState === "tie") {
@@ -356,6 +502,9 @@
       if (level === 1 && !level2Unlocked) {
         level2Unlocked = true;
         winnerText = `BLUE WINS! Level 2 Unlocked! (+${shortcutPts} + ${finishBonus} bonus)`;
+      } else if (level === 2 && !level3Unlocked) {
+        level3Unlocked = true;
+        winnerText = `BLUE WINS! Level 3 Unlocked! (+${shortcutPts} + ${finishBonus} bonus)`;
       } else {
         winnerText = `BLUE WINS! +${shortcutPts} (${shortCount}x100) + ${finishBonus} finish`;
       }
@@ -537,7 +686,9 @@
     ctx.font = "14px system-ui, sans-serif";
     const subText =
       raceState === "won" && level === 1 && level2Unlocked
-        ? "Click anywhere to start Level 2, or press R to replay Level 1"
+        ? "Click anywhere to start Level 2, or press R to Retry Level 1"
+        : raceState === "won" && level === 2 && level3Unlocked
+        ? "Click anywhere to start Level 3, or press R to Retry Level 2"
         : raceState === "lost"
         ? "Click anywhere or press R to Retry"
         : "Click anywhere or press R to race again";
