@@ -8,6 +8,7 @@
   const l1Btn = document.getElementById("l1Btn");
   const l2Btn = document.getElementById("l2Btn");
   const l3Btn = document.getElementById("l3Btn");
+  const l4Btn = document.getElementById("l4Btn");
   const j1Btn = document.getElementById("j1Btn");
   const j2Btn = document.getElementById("j2Btn");
   const j3Btn = document.getElementById("j3Btn");
@@ -22,6 +23,7 @@
   let level = 1;
   let level2Unlocked = false;
   let level3Unlocked = false;
+  let level4Unlocked = false;
   let score = 0;
   let elapsed = 0;
   let raceState = "racing"; // "racing" | "decision" | "won" | "lost" | "tie"
@@ -95,6 +97,40 @@
       pauses: false,
       blueSpeed: 185,
       redSpeed: 168,
+      junctions: [
+        { id: 1, x: 160, y: 190 },
+        { id: 2, x: 400, y: 190 },
+        { id: 3, x: 640, y: 190 },
+      ],
+      segments: [
+        { type: "straight", pts: [{ x: 60, y: 190 }, { x: 160, y: 190 }] },
+        {
+          type: "turnout",
+          jIndex: 0,
+          short: [{ x: 160, y: 190 }, { x: 290, y: 190 }],
+          long: [{ x: 160, y: 190 }, { x: 190, y: 95 }, { x: 260, y: 95 }, { x: 290, y: 190 }],
+        },
+        { type: "straight", pts: [{ x: 290, y: 190 }, { x: 400, y: 190 }] },
+        {
+          type: "turnout",
+          jIndex: 1,
+          short: [{ x: 400, y: 190 }, { x: 530, y: 190 }],
+          long: [{ x: 400, y: 190 }, { x: 430, y: 95 }, { x: 500, y: 95 }, { x: 530, y: 190 }],
+        },
+        { type: "straight", pts: [{ x: 530, y: 190 }, { x: 640, y: 190 }] },
+        {
+          type: "turnout",
+          jIndex: 2,
+          short: [{ x: 640, y: 190 }, { x: 770, y: 190 }],
+          long: [{ x: 640, y: 190 }, { x: 670, y: 95 }, { x: 740, y: 95 }, { x: 770, y: 190 }],
+        },
+        { type: "straight", pts: [{ x: 770, y: 190 }, { x: 900, y: 190 }] },
+      ],
+    },
+    4: {
+      pauses: false,
+      blueSpeed: 195,
+      redSpeed: 178,
       junctions: [
         { id: 1, x: 160, y: 190 },
         { id: 2, x: 400, y: 190 },
@@ -199,6 +235,40 @@
         { type: "straight", pts: [{ x: 770, y: 190 }, { x: 900, y: 190 }] },
       ],
     },
+    4: {
+      pauses: false,
+      blueSpeed: 195,
+      redSpeed: 178,
+      junctions: [
+        { id: 1, x: 160, y: 190 },
+        { id: 2, x: 400, y: 190 },
+        { id: 3, x: 640, y: 190 },
+      ],
+      segments: [
+        { type: "straight", pts: [{ x: 60, y: 190 }, { x: 160, y: 190 }] },
+        {
+          type: "turnout",
+          jIndex: 0,
+          short: [{ x: 160, y: 190 }, { x: 290, y: 190 }],
+          long: [{ x: 160, y: 190 }, { x: 190, y: 95 }, { x: 260, y: 95 }, { x: 290, y: 190 }],
+        },
+        { type: "straight", pts: [{ x: 290, y: 190 }, { x: 400, y: 190 }] },
+        {
+          type: "turnout",
+          jIndex: 1,
+          short: [{ x: 400, y: 190 }, { x: 530, y: 190 }],
+          long: [{ x: 400, y: 190 }, { x: 430, y: 95 }, { x: 500, y: 95 }, { x: 530, y: 190 }],
+        },
+        { type: "straight", pts: [{ x: 530, y: 190 }, { x: 640, y: 190 }] },
+        {
+          type: "turnout",
+          jIndex: 2,
+          short: [{ x: 640, y: 190 }, { x: 770, y: 190 }],
+          long: [{ x: 640, y: 190 }, { x: 670, y: 95 }, { x: 740, y: 95 }, { x: 770, y: 190 }],
+        },
+        { type: "straight", pts: [{ x: 770, y: 190 }, { x: 900, y: 190 }] },
+      ],
+    },
   };
 
   const redTrain = {
@@ -211,6 +281,40 @@
       pauses: false,
       blueSpeed: 185,
       redSpeed: 168,
+      junctions: [
+        { id: 1, x: 160, y: 190 },
+        { id: 2, x: 400, y: 190 },
+        { id: 3, x: 640, y: 190 },
+      ],
+      segments: [
+        { type: "straight", pts: [{ x: 60, y: 190 }, { x: 160, y: 190 }] },
+        {
+          type: "turnout",
+          jIndex: 0,
+          short: [{ x: 160, y: 190 }, { x: 290, y: 190 }],
+          long: [{ x: 160, y: 190 }, { x: 190, y: 95 }, { x: 260, y: 95 }, { x: 290, y: 190 }],
+        },
+        { type: "straight", pts: [{ x: 290, y: 190 }, { x: 400, y: 190 }] },
+        {
+          type: "turnout",
+          jIndex: 1,
+          short: [{ x: 400, y: 190 }, { x: 530, y: 190 }],
+          long: [{ x: 400, y: 190 }, { x: 430, y: 95 }, { x: 500, y: 95 }, { x: 530, y: 190 }],
+        },
+        { type: "straight", pts: [{ x: 530, y: 190 }, { x: 640, y: 190 }] },
+        {
+          type: "turnout",
+          jIndex: 2,
+          short: [{ x: 640, y: 190 }, { x: 770, y: 190 }],
+          long: [{ x: 640, y: 190 }, { x: 670, y: 95 }, { x: 740, y: 95 }, { x: 770, y: 190 }],
+        },
+        { type: "straight", pts: [{ x: 770, y: 190 }, { x: 900, y: 190 }] },
+      ],
+    },
+    4: {
+      pauses: false,
+      blueSpeed: 195,
+      redSpeed: 178,
       junctions: [
         { id: 1, x: 160, y: 190 },
         { id: 2, x: 400, y: 190 },
@@ -297,6 +401,40 @@
         { type: "straight", pts: [{ x: 770, y: 190 }, { x: 900, y: 190 }] },
       ],
     },
+    4: {
+      pauses: false,
+      blueSpeed: 195,
+      redSpeed: 178,
+      junctions: [
+        { id: 1, x: 160, y: 190 },
+        { id: 2, x: 400, y: 190 },
+        { id: 3, x: 640, y: 190 },
+      ],
+      segments: [
+        { type: "straight", pts: [{ x: 60, y: 190 }, { x: 160, y: 190 }] },
+        {
+          type: "turnout",
+          jIndex: 0,
+          short: [{ x: 160, y: 190 }, { x: 290, y: 190 }],
+          long: [{ x: 160, y: 190 }, { x: 190, y: 95 }, { x: 260, y: 95 }, { x: 290, y: 190 }],
+        },
+        { type: "straight", pts: [{ x: 290, y: 190 }, { x: 400, y: 190 }] },
+        {
+          type: "turnout",
+          jIndex: 1,
+          short: [{ x: 400, y: 190 }, { x: 530, y: 190 }],
+          long: [{ x: 400, y: 190 }, { x: 430, y: 95 }, { x: 500, y: 95 }, { x: 530, y: 190 }],
+        },
+        { type: "straight", pts: [{ x: 530, y: 190 }, { x: 640, y: 190 }] },
+        {
+          type: "turnout",
+          jIndex: 2,
+          short: [{ x: 640, y: 190 }, { x: 770, y: 190 }],
+          long: [{ x: 640, y: 190 }, { x: 670, y: 95 }, { x: 740, y: 95 }, { x: 770, y: 190 }],
+        },
+        { type: "straight", pts: [{ x: 770, y: 190 }, { x: 900, y: 190 }] },
+      ],
+    },
   };
       }
       remaining -= segLen;
@@ -323,6 +461,9 @@
     l3Btn.disabled = !level3Unlocked;
     l3Btn.style.opacity = level3Unlocked ? "1" : "0.5";
     l3Btn.style.borderColor = level === 3 ? "#38bdf8" : "#475569";
+    l4Btn.disabled = !level4Unlocked;
+    l4Btn.style.opacity = level4Unlocked ? "1" : "0.5";
+    l4Btn.style.borderColor = level === 4 ? "#38bdf8" : "#475569";
 
     const jBtns = [j1Btn, j2Btn, j3Btn];
     for (let i = 0; i < jBtns.length; i++) {
@@ -393,6 +534,9 @@
   l3Btn.addEventListener("click", () => {
     if (level3Unlocked) resetRace(3);
   });
+  l4Btn.addEventListener("click", () => {
+    if (level4Unlocked) resetRace(4);
+  });
   j1Btn.addEventListener("click", () => toggleJunction(0));
   j2Btn.addEventListener("click", () => toggleJunction(1));
   j3Btn.addEventListener("click", () => toggleJunction(2));
@@ -415,6 +559,7 @@
     if (raceState === "won") {
       if (level === 1 && level2Unlocked) resetRace(2);
       else if (level === 2 && level3Unlocked) resetRace(3);
+      else if (level === 3 && level4Unlocked) resetRace(4);
       else resetRace(level);
       return;
     }
@@ -531,6 +676,9 @@
       } else if (level === 2 && !level3Unlocked) {
         level3Unlocked = true;
         winnerText = `BLUE WINS! Level 3 Unlocked! (+${shortcutPts} + ${finishBonus} bonus)`;
+      } else if (level === 3 && !level4Unlocked) {
+        level4Unlocked = true;
+        winnerText = `BLUE WINS! Level 4 Unlocked! (+${shortcutPts} + ${finishBonus} bonus)`;
       } else {
         winnerText = `BLUE WINS! +${shortcutPts} (${shortCount}x100) + ${finishBonus} finish`;
       }
@@ -760,6 +908,8 @@
         ? "Click anywhere to start Level 2, or press R to Retry Level 1"
         : raceState === "won" && level === 2 && level3Unlocked
         ? "Click anywhere to start Level 3, or press R to Retry Level 2"
+        : raceState === "won" && level === 3 && level4Unlocked
+        ? "Click anywhere to start Level 4, or press R to Retry Level 3"
         : raceState === "lost"
         ? "Click anywhere or press R to Retry"
         : "Click anywhere or press R to race again";
