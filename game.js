@@ -852,7 +852,29 @@
     ctx.restore();
   }
 
-  function drawMaintenanceCart(cart) {
+  function drawSegmentArrow(pts, color) {
+    if (pts.length < 2) return;
+    const midIdx = Math.floor(pts.length / 2);
+    const p0 = pts[midIdx - 1];
+    const p1 = pts[midIdx];
+    const mx = (p0.x + p1.x) / 2;
+    const my = (p0.y + p1.y) / 2;
+    const angle = Math.atan2(p1.y - p0.y, p1.x - p0.x);
+
+    ctx.save();
+    ctx.translate(mx, my);
+    ctx.rotate(angle);
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.moveTo(8, 0);
+    ctx.lineTo(-5, -5);
+    ctx.lineTo(-5, 5);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function drawMaintenanceCart(cart, isDownstreamRisk) {
     ctx.save();
     ctx.translate(cart.x, cart.y);
 
@@ -890,10 +912,10 @@
     ctx.lineWidth = 1.5;
     ctx.stroke();
 
-    ctx.fillStyle = "#fbbf24";
+    ctx.fillStyle = isDownstreamRisk ? "#f87171" : "#fbbf24";
     ctx.font = "bold 10px system-ui, sans-serif";
     ctx.textAlign = "center";
-    ctx.fillText(`CLR ${clearIn}s`, j.x, j.y - 42);
+    ctx.fillText(isDownstreamRisk ? `DELAY RISK (${clearIn}s)` : `CLR ${clearIn}s`, j.x, j.y - 42);
     ctx.restore();
   }
 
@@ -1010,10 +1032,16 @@
       }
     }
 
-    // Level 4: visible cable linking switches 2 and 4
+    // Level 4: visible cable linking switches 2 and 4 + preview arrows on both affected rails
     if (level === 4 && junctions.length >= 4) {
       const j2 = junctions[1];
       const j4 = junctions[3];
+      const segs4 = LEVEL_CONFIG[4].segments;
+      const j2Seg = segs4.find((s) => s.type === "turnout" && s.jIndex === 1);
+      const j4Seg = segs4.find((s) => s.type === "turnout" && s.jIndex === 3);
+      if (j2Seg) drawSegmentArrow(j2.mode === "short" ? j2Seg.short : j2Seg.long, "#c084fc");
+      if (j4Seg) drawSegmentArrow(j4.mode === "short" ? j4Seg.short : j4Seg.long, "#c084fc");
+
       ctx.save();
       ctx.strokeStyle = "#a855f7";
       ctx.lineWidth = 3;
@@ -1030,10 +1058,12 @@
       ctx.restore();
     }
 
-    // Level 3 & 4 maintenance carts on shortcuts
+    // Level 3 & 4 maintenance carts on shortcuts + downstream delay risk indicator
     if (level === 3 || level === 4) {
       for (const cart of maintenanceCarts) {
-        drawMaintenanceCart(cart);
+        const j = junctions[cart.jIndex];
+        const isDownstreamRisk = j && j.mode === "short" && blueTrain.x < j.x + 20;
+        drawMaintenanceCart(cart, isDownstreamRisk);
       }
     }
 
