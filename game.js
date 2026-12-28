@@ -152,10 +152,10 @@
   ];
 
   // Maintenance carts for Level 3: two carts on separate shortcuts (J1 and J3) with staggered cycles.
-  // Longer rails are always clear.
+  // Longer rails are always clear, and taking one detour (+0.68s) is faster than waiting (~1.5-2.8s).
   const maintenanceCarts = [
-    { jIndex: 0, x1: 185, x2: 265, y: 190, speed: 1.8, phase: 0, x: 225 },
-    { jIndex: 2, x1: 665, x2: 745, y: 190, speed: 1.8, phase: Math.PI, x: 705 },
+    { jIndex: 0, x1: 185, x2: 265, y: 190, speed: 1.1, phase: 0, x: 225 },
+    { jIndex: 2, x1: 665, x2: 745, y: 190, speed: 1.1, phase: Math.PI, x: 705 },
   ];
 
   // Train state
@@ -668,6 +668,27 @@
     ctx.arc(0, 0, 3.5, 0, Math.PI * 2);
     ctx.fill();
 
+    ctx.restore();
+
+    // Flashing amber lamp & clearance time before crossing
+    const j = junctions[cart.jIndex];
+    const flashOn = Math.floor(elapsed * 6) % 2 === 0;
+    const phasePos = (elapsed * cart.speed + cart.phase) % (Math.PI * 2);
+    const clearIn = ((Math.PI * 2 - phasePos) / cart.speed).toFixed(1);
+
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(j.x - 24, j.y - 22, 6, 0, Math.PI * 2);
+    ctx.fillStyle = flashOn ? "#fbbf24" : "#78350f";
+    ctx.fill();
+    ctx.strokeStyle = "#fef08a";
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+
+    ctx.fillStyle = "#fbbf24";
+    ctx.font = "bold 10px system-ui, sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText(`CLR ${clearIn}s`, j.x, j.y - 42);
     ctx.restore();
   }
 
