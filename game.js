@@ -175,9 +175,9 @@
   let junctions = [];
 
   function initJunctions(lvl) {
-    junctions = LEVEL_CONFIG[lvl].junctions.map((j) => ({
+    junctions = LEVEL_CONFIG[lvl].junctions.map((j, idx) => ({
       id: j.id,
-      mode: "long",
+      mode: lvl === 4 && idx === 3 ? "short" : "long",
       locked: false,
       decided: false,
       x: j.x,
@@ -522,12 +522,13 @@
     if (j.locked) return;
     j.mode = j.mode === "short" ? "long" : "short";
 
-    // Level 4: switches 2 (index 1) and 4 (index 3) are linked by a cable
+    // Level 4: switches 2 (index 1) and 4 (index 3) are linked in opposite directions.
+    // Locking an already-occupied route (e.g. J2) does not freeze the future point (J4).
     if (level === 4 && (index === 1 || index === 3)) {
       const partnerIndex = index === 1 ? 3 : 1;
       const partner = junctions[partnerIndex];
       if (!partner.locked) {
-        partner.mode = j.mode;
+        partner.mode = j.mode === "short" ? "long" : "short";
       }
     }
     updateHudButtons();
