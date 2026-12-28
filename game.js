@@ -33,6 +33,7 @@
   let decisionIndex = -1; // 0 for J1, 1 for J2
   let boostUsed = false;
   let boostTimer = 0;
+  let wasDelayed = false;
   let winnerText = "";
   let lastTime = performance.now();
 
@@ -732,6 +733,7 @@
     decisionIndex = -1;
     boostUsed = false;
     boostTimer = 0;
+    wasDelayed = false;
     winnerText = "";
     initJunctions(level);
 
@@ -886,7 +888,9 @@
     }
 
     // Move trains (Rival keeps moving even when Blue is delayed by a cart)
-    if (!blueBlocked) {
+    if (blueBlocked) {
+      wasDelayed = true;
+    } else {
       const currentBlueSpeed = boostTimer > 0 ? blueTrain.speed * 1.4 : blueTrain.speed;
       blueTrain.dist += currentBlueSpeed * dt;
     }
@@ -920,23 +924,25 @@
       const shortCount = junctions.filter((j) => j.mode === "short").length;
       const shortcutPts = shortCount * 100;
       const finishBonus = Math.max(20, Math.round(100 - elapsed * 8));
-      const totalPts = shortcutPts + finishBonus;
+      const cleanBonus = !wasDelayed ? 50 : 0;
+      const totalPts = shortcutPts + finishBonus + cleanBonus;
       score += totalPts;
       scoreEl.textContent = String(score);
+      const cleanTag = cleanBonus > 0 ? ` + ${cleanBonus} clean` : "";
       if (level === 1 && !level2Unlocked) {
         level2Unlocked = true;
-        winnerText = `BLUE WINS! Level 2 Unlocked! (+${shortcutPts} + ${finishBonus} bonus)`;
+        winnerText = `BLUE WINS! Level 2 Unlocked! (+${shortcutPts} + ${finishBonus}${cleanTag})`;
       } else if (level === 2 && !level3Unlocked) {
         level3Unlocked = true;
-        winnerText = `BLUE WINS! Level 3 Unlocked! (+${shortcutPts} + ${finishBonus} bonus)`;
+        winnerText = `BLUE WINS! Level 3 Unlocked! (+${shortcutPts} + ${finishBonus}${cleanTag})`;
       } else if (level === 3 && !level4Unlocked) {
         level4Unlocked = true;
-        winnerText = `BLUE WINS! Level 4 Unlocked! (+${shortcutPts} + ${finishBonus} bonus)`;
+        winnerText = `BLUE WINS! Level 4 Unlocked! (+${shortcutPts} + ${finishBonus}${cleanTag})`;
       } else if (level === 4 && !level5Unlocked) {
         level5Unlocked = true;
-        winnerText = `BLUE WINS! Level 5 Unlocked! (+${shortcutPts} + ${finishBonus} bonus)`;
+        winnerText = `BLUE WINS! Level 5 Unlocked! (+${shortcutPts} + ${finishBonus}${cleanTag})`;
       } else {
-        winnerText = `BLUE WINS! +${shortcutPts} (${shortCount}x100) + ${finishBonus} finish`;
+        winnerText = `BLUE WINS! +${shortcutPts} (${shortCount}x100) + ${finishBonus} finish${cleanTag}`;
       }
     } else if (redCrossed) {
       raceState = "lost";
@@ -1275,6 +1281,34 @@
     // Trains
     drawTrain(blueTrain, "#0284c7", "#bae6fd");
     drawTrain(redTrain, "#dc2626", "#fecaca");
+
+    // Telemetry: boost charge bar, finish distance, and projected lead
+    const blueDistLeft = Math.max(0, Math.round(FINISH_X - (blueTrain.x + 20 * Math.cos(blueTrain.angle))));
+    const redDistLeft = Math.max(0, Math.round(FINISH_X - (redTrain.x + 20 * Math.cos(redTrain.angle))));
+    const currentBlueSpeed = boostTimer > 0 ? blueTrain.speed * 1.4 : blueTrain.speed;
+    const blueETA = blueDistLeft / currentBlueSpeed;
+    const redETA = redDistLeft / redTrain.speed;
+    const leadSec = redETA - blueETA;
+
+    // Boost charge bar
+    const chargeRatio = !boostUsed ? 1 : boostTimer > 0 ? boostTimer / 3.0 : 0;
+    ctx.save();
+    ctx.fillStyle = "#1e293b";
+    ctx.fillRect(20, 22, 140, 10);
+    ctx.fillStyle = boostTimer > 0 ? "#fbbf24" : !boostUsed ? "#38bdf8" : "#475569";
+    ctx.fillRect(20, 22, 140 * chargeRatio, 10);
+    ctx.strokeStyle = "#475569";
+    ctx.lineWidth = 1;
+    ctx.strokeRect(20, 22, 140, 10);
+
+    ctx.fillStyle = "#e2e8f0";
+    ctx.font = "bold 12px system-ui, sans-serif";
+    ctx.textAlign = "left";
+    ctx.fillText(`FINISH: ${blueDistLeft}px`, 175, 31);
+
+    ctx.fillStyle = leadSec >= 0 ? "#38bdf8" : "#f87171";
+    ctx.fillText(`LEAD: ${leadSec >= 0 ? "+" : ""}${leadSec.toFixed(1)}s`, 285, 31);
+    ctx.restore();
 
     // Labels & boost status
     ctx.fillStyle = "#38bdf8";
