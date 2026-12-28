@@ -12,6 +12,7 @@
   const j1Btn = document.getElementById("j1Btn");
   const j2Btn = document.getElementById("j2Btn");
   const j3Btn = document.getElementById("j3Btn");
+  const j4Btn = document.getElementById("j4Btn");
   const continueBtn = document.getElementById("continueBtn");
   const restartBtn = document.getElementById("restartBtn");
 
@@ -132,31 +133,39 @@
       blueSpeed: 195,
       redSpeed: 178,
       junctions: [
-        { id: 1, x: 160, y: 190 },
-        { id: 2, x: 400, y: 190 },
-        { id: 3, x: 640, y: 190 },
+        { id: 1, x: 130, y: 190 },
+        { id: 2, x: 310, y: 190 },
+        { id: 3, x: 490, y: 190 },
+        { id: 4, x: 670, y: 190 },
       ],
       segments: [
-        { type: "straight", pts: [{ x: 60, y: 190 }, { x: 160, y: 190 }] },
+        { type: "straight", pts: [{ x: 60, y: 190 }, { x: 130, y: 190 }] },
         {
           type: "turnout",
           jIndex: 0,
-          short: [{ x: 160, y: 190 }, { x: 290, y: 190 }],
-          long: [{ x: 160, y: 190 }, { x: 190, y: 95 }, { x: 260, y: 95 }, { x: 290, y: 190 }],
+          short: [{ x: 130, y: 190 }, { x: 230, y: 190 }],
+          long: [{ x: 130, y: 190 }, { x: 155, y: 95 }, { x: 205, y: 95 }, { x: 230, y: 190 }],
         },
-        { type: "straight", pts: [{ x: 290, y: 190 }, { x: 400, y: 190 }] },
+        { type: "straight", pts: [{ x: 230, y: 190 }, { x: 310, y: 190 }] },
         {
           type: "turnout",
           jIndex: 1,
-          short: [{ x: 400, y: 190 }, { x: 530, y: 190 }],
-          long: [{ x: 400, y: 190 }, { x: 430, y: 95 }, { x: 500, y: 95 }, { x: 530, y: 190 }],
+          short: [{ x: 310, y: 190 }, { x: 410, y: 190 }],
+          long: [{ x: 310, y: 190 }, { x: 335, y: 95 }, { x: 385, y: 95 }, { x: 410, y: 190 }],
         },
-        { type: "straight", pts: [{ x: 530, y: 190 }, { x: 640, y: 190 }] },
+        { type: "straight", pts: [{ x: 410, y: 190 }, { x: 490, y: 190 }] },
         {
           type: "turnout",
           jIndex: 2,
-          short: [{ x: 640, y: 190 }, { x: 770, y: 190 }],
-          long: [{ x: 640, y: 190 }, { x: 670, y: 95 }, { x: 740, y: 95 }, { x: 770, y: 190 }],
+          short: [{ x: 490, y: 190 }, { x: 590, y: 190 }],
+          long: [{ x: 490, y: 190 }, { x: 515, y: 95 }, { x: 565, y: 95 }, { x: 590, y: 190 }],
+        },
+        { type: "straight", pts: [{ x: 590, y: 190 }, { x: 670, y: 190 }] },
+        {
+          type: "turnout",
+          jIndex: 3,
+          short: [{ x: 670, y: 190 }, { x: 770, y: 190 }],
+          long: [{ x: 670, y: 190 }, { x: 695, y: 95 }, { x: 745, y: 95 }, { x: 770, y: 190 }],
         },
         { type: "straight", pts: [{ x: 770, y: 190 }, { x: 900, y: 190 }] },
       ],
@@ -240,31 +249,39 @@
       blueSpeed: 195,
       redSpeed: 178,
       junctions: [
-        { id: 1, x: 160, y: 190 },
-        { id: 2, x: 400, y: 190 },
-        { id: 3, x: 640, y: 190 },
+        { id: 1, x: 130, y: 190 },
+        { id: 2, x: 310, y: 190 },
+        { id: 3, x: 490, y: 190 },
+        { id: 4, x: 670, y: 190 },
       ],
       segments: [
-        { type: "straight", pts: [{ x: 60, y: 190 }, { x: 160, y: 190 }] },
+        { type: "straight", pts: [{ x: 60, y: 190 }, { x: 130, y: 190 }] },
         {
           type: "turnout",
           jIndex: 0,
-          short: [{ x: 160, y: 190 }, { x: 290, y: 190 }],
-          long: [{ x: 160, y: 190 }, { x: 190, y: 95 }, { x: 260, y: 95 }, { x: 290, y: 190 }],
+          short: [{ x: 130, y: 190 }, { x: 230, y: 190 }],
+          long: [{ x: 130, y: 190 }, { x: 155, y: 95 }, { x: 205, y: 95 }, { x: 230, y: 190 }],
         },
-        { type: "straight", pts: [{ x: 290, y: 190 }, { x: 400, y: 190 }] },
+        { type: "straight", pts: [{ x: 230, y: 190 }, { x: 310, y: 190 }] },
         {
           type: "turnout",
           jIndex: 1,
-          short: [{ x: 400, y: 190 }, { x: 530, y: 190 }],
-          long: [{ x: 400, y: 190 }, { x: 430, y: 95 }, { x: 500, y: 95 }, { x: 530, y: 190 }],
+          short: [{ x: 310, y: 190 }, { x: 410, y: 190 }],
+          long: [{ x: 310, y: 190 }, { x: 335, y: 95 }, { x: 385, y: 95 }, { x: 410, y: 190 }],
         },
-        { type: "straight", pts: [{ x: 530, y: 190 }, { x: 640, y: 190 }] },
+        { type: "straight", pts: [{ x: 410, y: 190 }, { x: 490, y: 190 }] },
         {
           type: "turnout",
           jIndex: 2,
-          short: [{ x: 640, y: 190 }, { x: 770, y: 190 }],
-          long: [{ x: 640, y: 190 }, { x: 670, y: 95 }, { x: 740, y: 95 }, { x: 770, y: 190 }],
+          short: [{ x: 490, y: 190 }, { x: 590, y: 190 }],
+          long: [{ x: 490, y: 190 }, { x: 515, y: 95 }, { x: 565, y: 95 }, { x: 590, y: 190 }],
+        },
+        { type: "straight", pts: [{ x: 590, y: 190 }, { x: 670, y: 190 }] },
+        {
+          type: "turnout",
+          jIndex: 3,
+          short: [{ x: 670, y: 190 }, { x: 770, y: 190 }],
+          long: [{ x: 670, y: 190 }, { x: 695, y: 95 }, { x: 745, y: 95 }, { x: 770, y: 190 }],
         },
         { type: "straight", pts: [{ x: 770, y: 190 }, { x: 900, y: 190 }] },
       ],
@@ -316,31 +333,39 @@
       blueSpeed: 195,
       redSpeed: 178,
       junctions: [
-        { id: 1, x: 160, y: 190 },
-        { id: 2, x: 400, y: 190 },
-        { id: 3, x: 640, y: 190 },
+        { id: 1, x: 130, y: 190 },
+        { id: 2, x: 310, y: 190 },
+        { id: 3, x: 490, y: 190 },
+        { id: 4, x: 670, y: 190 },
       ],
       segments: [
-        { type: "straight", pts: [{ x: 60, y: 190 }, { x: 160, y: 190 }] },
+        { type: "straight", pts: [{ x: 60, y: 190 }, { x: 130, y: 190 }] },
         {
           type: "turnout",
           jIndex: 0,
-          short: [{ x: 160, y: 190 }, { x: 290, y: 190 }],
-          long: [{ x: 160, y: 190 }, { x: 190, y: 95 }, { x: 260, y: 95 }, { x: 290, y: 190 }],
+          short: [{ x: 130, y: 190 }, { x: 230, y: 190 }],
+          long: [{ x: 130, y: 190 }, { x: 155, y: 95 }, { x: 205, y: 95 }, { x: 230, y: 190 }],
         },
-        { type: "straight", pts: [{ x: 290, y: 190 }, { x: 400, y: 190 }] },
+        { type: "straight", pts: [{ x: 230, y: 190 }, { x: 310, y: 190 }] },
         {
           type: "turnout",
           jIndex: 1,
-          short: [{ x: 400, y: 190 }, { x: 530, y: 190 }],
-          long: [{ x: 400, y: 190 }, { x: 430, y: 95 }, { x: 500, y: 95 }, { x: 530, y: 190 }],
+          short: [{ x: 310, y: 190 }, { x: 410, y: 190 }],
+          long: [{ x: 310, y: 190 }, { x: 335, y: 95 }, { x: 385, y: 95 }, { x: 410, y: 190 }],
         },
-        { type: "straight", pts: [{ x: 530, y: 190 }, { x: 640, y: 190 }] },
+        { type: "straight", pts: [{ x: 410, y: 190 }, { x: 490, y: 190 }] },
         {
           type: "turnout",
           jIndex: 2,
-          short: [{ x: 640, y: 190 }, { x: 770, y: 190 }],
-          long: [{ x: 640, y: 190 }, { x: 670, y: 95 }, { x: 740, y: 95 }, { x: 770, y: 190 }],
+          short: [{ x: 490, y: 190 }, { x: 590, y: 190 }],
+          long: [{ x: 490, y: 190 }, { x: 515, y: 95 }, { x: 565, y: 95 }, { x: 590, y: 190 }],
+        },
+        { type: "straight", pts: [{ x: 590, y: 190 }, { x: 670, y: 190 }] },
+        {
+          type: "turnout",
+          jIndex: 3,
+          short: [{ x: 670, y: 190 }, { x: 770, y: 190 }],
+          long: [{ x: 670, y: 190 }, { x: 695, y: 95 }, { x: 745, y: 95 }, { x: 770, y: 190 }],
         },
         { type: "straight", pts: [{ x: 770, y: 190 }, { x: 900, y: 190 }] },
       ],
@@ -406,31 +431,39 @@
       blueSpeed: 195,
       redSpeed: 178,
       junctions: [
-        { id: 1, x: 160, y: 190 },
-        { id: 2, x: 400, y: 190 },
-        { id: 3, x: 640, y: 190 },
+        { id: 1, x: 130, y: 190 },
+        { id: 2, x: 310, y: 190 },
+        { id: 3, x: 490, y: 190 },
+        { id: 4, x: 670, y: 190 },
       ],
       segments: [
-        { type: "straight", pts: [{ x: 60, y: 190 }, { x: 160, y: 190 }] },
+        { type: "straight", pts: [{ x: 60, y: 190 }, { x: 130, y: 190 }] },
         {
           type: "turnout",
           jIndex: 0,
-          short: [{ x: 160, y: 190 }, { x: 290, y: 190 }],
-          long: [{ x: 160, y: 190 }, { x: 190, y: 95 }, { x: 260, y: 95 }, { x: 290, y: 190 }],
+          short: [{ x: 130, y: 190 }, { x: 230, y: 190 }],
+          long: [{ x: 130, y: 190 }, { x: 155, y: 95 }, { x: 205, y: 95 }, { x: 230, y: 190 }],
         },
-        { type: "straight", pts: [{ x: 290, y: 190 }, { x: 400, y: 190 }] },
+        { type: "straight", pts: [{ x: 230, y: 190 }, { x: 310, y: 190 }] },
         {
           type: "turnout",
           jIndex: 1,
-          short: [{ x: 400, y: 190 }, { x: 530, y: 190 }],
-          long: [{ x: 400, y: 190 }, { x: 430, y: 95 }, { x: 500, y: 95 }, { x: 530, y: 190 }],
+          short: [{ x: 310, y: 190 }, { x: 410, y: 190 }],
+          long: [{ x: 310, y: 190 }, { x: 335, y: 95 }, { x: 385, y: 95 }, { x: 410, y: 190 }],
         },
-        { type: "straight", pts: [{ x: 530, y: 190 }, { x: 640, y: 190 }] },
+        { type: "straight", pts: [{ x: 410, y: 190 }, { x: 490, y: 190 }] },
         {
           type: "turnout",
           jIndex: 2,
-          short: [{ x: 640, y: 190 }, { x: 770, y: 190 }],
-          long: [{ x: 640, y: 190 }, { x: 670, y: 95 }, { x: 740, y: 95 }, { x: 770, y: 190 }],
+          short: [{ x: 490, y: 190 }, { x: 590, y: 190 }],
+          long: [{ x: 490, y: 190 }, { x: 515, y: 95 }, { x: 565, y: 95 }, { x: 590, y: 190 }],
+        },
+        { type: "straight", pts: [{ x: 590, y: 190 }, { x: 670, y: 190 }] },
+        {
+          type: "turnout",
+          jIndex: 3,
+          short: [{ x: 670, y: 190 }, { x: 770, y: 190 }],
+          long: [{ x: 670, y: 190 }, { x: 695, y: 95 }, { x: 745, y: 95 }, { x: 770, y: 190 }],
         },
         { type: "straight", pts: [{ x: 770, y: 190 }, { x: 900, y: 190 }] },
       ],
@@ -465,7 +498,7 @@
     l4Btn.style.opacity = level4Unlocked ? "1" : "0.5";
     l4Btn.style.borderColor = level === 4 ? "#38bdf8" : "#475569";
 
-    const jBtns = [j1Btn, j2Btn, j3Btn];
+    const jBtns = [j1Btn, j2Btn, j3Btn, j4Btn];
     for (let i = 0; i < jBtns.length; i++) {
       if (i < junctions.length) {
         jBtns[i].style.display = "inline-block";
@@ -488,6 +521,15 @@
     const j = junctions[index];
     if (j.locked) return;
     j.mode = j.mode === "short" ? "long" : "short";
+
+    // Level 4: switches 2 (index 1) and 4 (index 3) are linked by a cable
+    if (level === 4 && (index === 1 || index === 3)) {
+      const partnerIndex = index === 1 ? 3 : 1;
+      const partner = junctions[partnerIndex];
+      if (!partner.locked) {
+        partner.mode = j.mode;
+      }
+    }
     updateHudButtons();
   }
 
@@ -540,6 +582,7 @@
   j1Btn.addEventListener("click", () => toggleJunction(0));
   j2Btn.addEventListener("click", () => toggleJunction(1));
   j3Btn.addEventListener("click", () => toggleJunction(2));
+  j4Btn.addEventListener("click", () => toggleJunction(3));
   continueBtn.addEventListener("click", continueFromDecision);
   restartBtn.addEventListener("click", () => resetRace(level));
 
@@ -547,6 +590,7 @@
     if (e.key === "1") toggleJunction(0);
     else if (e.key === "2") toggleJunction(1);
     else if (e.key === "3") toggleJunction(2);
+    else if (e.key === "4") toggleJunction(3);
     else if (e.key === " " || e.key === "Enter") {
       if (raceState === "decision") {
         e.preventDefault();
@@ -616,13 +660,25 @@
       }
     }
 
-    // Level 3: update staggered maintenance carts on shortcuts;
+    // Level 3 & 4: update staggered maintenance carts on shortcuts;
     // stop Blue engine on sprite overlap until cart clears, while Rival keeps moving
     let blueBlocked = false;
-    if (level === 3) {
-      for (const cart of maintenanceCarts) {
+    if (level === 3 || level === 4) {
+      const cartRanges =
+        level === 3
+          ? [
+              { x1: 185, x2: 265 },
+              { x1: 665, x2: 745 },
+            ]
+          : [
+              { x1: 150, x2: 210 },
+              { x1: 510, x2: 570 },
+            ];
+      for (let i = 0; i < maintenanceCarts.length; i++) {
+        const cart = maintenanceCarts[i];
+        const range = cartRanges[i];
         const t = 0.5 + 0.5 * Math.sin(elapsed * cart.speed + cart.phase);
-        cart.x = cart.x1 + (cart.x2 - cart.x1) * t;
+        cart.x = range.x1 + (range.x2 - range.x1) * t;
         if (
           junctions[cart.jIndex].mode === "short" &&
           Math.abs(blueTrain.y - cart.y) < 20 &&
@@ -953,8 +1009,28 @@
       }
     }
 
-    // Level 3 maintenance carts on shortcuts
-    if (level === 3) {
+    // Level 4: visible cable linking switches 2 and 4
+    if (level === 4 && junctions.length >= 4) {
+      const j2 = junctions[1];
+      const j4 = junctions[3];
+      ctx.save();
+      ctx.strokeStyle = "#a855f7";
+      ctx.lineWidth = 3;
+      ctx.setLineDash([6, 4]);
+      ctx.beginPath();
+      ctx.moveTo(j2.x, j2.y + 18);
+      ctx.quadraticCurveTo((j2.x + j4.x) / 2, j2.y + 72, j4.x, j4.y + 18);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = "#c084fc";
+      ctx.font = "bold 10px system-ui, sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("CABLE LINK (J2 ↔ J4)", (j2.x + j4.x) / 2, j2.y + 56);
+      ctx.restore();
+    }
+
+    // Level 3 & 4 maintenance carts on shortcuts
+    if (level === 3 || level === 4) {
       for (const cart of maintenanceCarts) {
         drawMaintenanceCart(cart);
       }
