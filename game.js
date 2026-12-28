@@ -5,8 +5,11 @@
   const levelEl = document.getElementById("levelVal");
   const scoreEl = document.getElementById("scoreVal");
   const timerEl = document.getElementById("timerVal");
+  const l1Btn = document.getElementById("l1Btn");
+  const l2Btn = document.getElementById("l2Btn");
   const j1Btn = document.getElementById("j1Btn");
   const j2Btn = document.getElementById("j2Btn");
+  const j3Btn = document.getElementById("j3Btn");
   const continueBtn = document.getElementById("continueBtn");
   const restartBtn = document.getElementById("restartBtn");
 
@@ -24,52 +27,83 @@
   let winnerText = "";
   let lastTime = performance.now();
 
-  // Junction states: "short" | "long"
-  // Start both on "long" so the player must actively switch them to beat the rival!
-  const junctions = [
-    { id: 1, mode: "long", locked: false, decided: false, x: 220, y: 190 },
-    { id: 2, mode: "long", locked: false, decided: false, x: 540, y: 190 },
-  ];
+  // Level definitions: L1 has 2 turnouts + decision pauses; L2 has 3 turnouts + live movement
+  const LEVEL_CONFIG = {
+    1: {
+      pauses: true,
+      blueSpeed: 145,
+      redSpeed: 129,
+      junctions: [
+        { id: 1, x: 220, y: 190 },
+        { id: 2, x: 540, y: 190 },
+      ],
+      segments: [
+        { type: "straight", pts: [{ x: 60, y: 190 }, { x: 220, y: 190 }] },
+        {
+          type: "turnout",
+          jIndex: 0,
+          short: [{ x: 220, y: 190 }, { x: 380, y: 190 }],
+          long: [{ x: 220, y: 190 }, { x: 255, y: 95 }, { x: 345, y: 95 }, { x: 380, y: 190 }],
+        },
+        { type: "straight", pts: [{ x: 380, y: 190 }, { x: 540, y: 190 }] },
+        {
+          type: "turnout",
+          jIndex: 1,
+          short: [{ x: 540, y: 190 }, { x: 700, y: 190 }],
+          long: [{ x: 540, y: 190 }, { x: 575, y: 95 }, { x: 665, y: 95 }, { x: 700, y: 190 }],
+        },
+        { type: "straight", pts: [{ x: 700, y: 190 }, { x: 900, y: 190 }] },
+      ],
+    },
+    2: {
+      pauses: false,
+      blueSpeed: 165,
+      redSpeed: 148,
+      junctions: [
+        { id: 1, x: 160, y: 190 },
+        { id: 2, x: 400, y: 190 },
+        { id: 3, x: 640, y: 190 },
+      ],
+      segments: [
+        { type: "straight", pts: [{ x: 60, y: 190 }, { x: 160, y: 190 }] },
+        {
+          type: "turnout",
+          jIndex: 0,
+          short: [{ x: 160, y: 190 }, { x: 290, y: 190 }],
+          long: [{ x: 160, y: 190 }, { x: 190, y: 95 }, { x: 260, y: 95 }, { x: 290, y: 190 }],
+        },
+        { type: "straight", pts: [{ x: 290, y: 190 }, { x: 400, y: 190 }] },
+        {
+          type: "turnout",
+          jIndex: 1,
+          short: [{ x: 400, y: 190 }, { x: 530, y: 190 }],
+          long: [{ x: 400, y: 190 }, { x: 430, y: 95 }, { x: 500, y: 95 }, { x: 530, y: 190 }],
+        },
+        { type: "straight", pts: [{ x: 530, y: 190 }, { x: 640, y: 190 }] },
+        {
+          type: "turnout",
+          jIndex: 2,
+          short: [{ x: 640, y: 190 }, { x: 770, y: 190 }],
+          long: [{ x: 640, y: 190 }, { x: 670, y: 95 }, { x: 740, y: 95 }, { x: 770, y: 190 }],
+        },
+        { type: "straight", pts: [{ x: 770, y: 190 }, { x: 900, y: 190 }] },
+      ],
+    },
+  };
 
-  // Blue track segments (polyline points)
-  const blueEntry = [
-    { x: 60, y: 190 },
-    { x: 220, y: 190 },
-  ];
+  let junctions = [];
 
-  const j1Short = [
-    { x: 220, y: 190 },
-    { x: 380, y: 190 },
-  ];
-
-  const j1Long = [
-    { x: 220, y: 190 },
-    { x: 255, y: 95 },
-    { x: 345, y: 95 },
-    { x: 380, y: 190 },
-  ];
-
-  const blueMid = [
-    { x: 380, y: 190 },
-    { x: 540, y: 190 },
-  ];
-
-  const j2Short = [
-    { x: 540, y: 190 },
-    { x: 700, y: 190 },
-  ];
-
-  const j2Long = [
-    { x: 540, y: 190 },
-    { x: 575, y: 95 },
-    { x: 665, y: 95 },
-    { x: 700, y: 190 },
-  ];
-
-  const blueExit = [
-    { x: 700, y: 190 },
-    { x: 900, y: 190 },
-  ];
+  function initJunctions(lvl) {
+    junctions = LEVEL_CONFIG[lvl].junctions.map((j) => ({
+      id: j.id,
+      mode: "long",
+      locked: false,
+      decided: false,
+      x: j.x,
+      y: j.y,
+    }));
+  }
+  initJunctions(1);
 
   // Red track (rival)
   const redTrack = [
@@ -126,27 +160,41 @@
   }
 
   function getBluePath() {
-    const seg1 = junctions[0].mode === "short" ? j1Short : j1Long;
-    const seg2 = junctions[1].mode === "short" ? j2Short : j2Long;
-    return [
-      ...blueEntry,
-      ...seg1.slice(1),
-      ...blueMid.slice(1),
-      ...seg2.slice(1),
-      ...blueExit.slice(1),
-    ];
+    const segs = LEVEL_CONFIG[level].segments;
+    const pts = [...segs[0].pts];
+    for (let i = 1; i < segs.length; i++) {
+      const s = segs[i];
+      const branch = s.type === "turnout" ? (junctions[s.jIndex].mode === "short" ? s.short : s.long) : s.pts;
+      pts.push(...branch.slice(1));
+    }
+    return pts;
   }
 
   function updateHudButtons() {
-    j1Btn.textContent = `J1: ${junctions[0].mode.toUpperCase()}`;
-    j2Btn.textContent = `J2: ${junctions[1].mode.toUpperCase()}`;
-    j1Btn.style.borderColor = junctions[0].mode === "short" ? "#38bdf8" : "#475569";
-    j2Btn.style.borderColor = junctions[1].mode === "short" ? "#38bdf8" : "#475569";
+    l1Btn.style.borderColor = level === 1 ? "#38bdf8" : "#475569";
+    l2Btn.disabled = !level2Unlocked;
+    l2Btn.style.opacity = level2Unlocked ? "1" : "0.5";
+    l2Btn.style.borderColor = level === 2 ? "#38bdf8" : "#475569";
+
+    const jBtns = [j1Btn, j2Btn, j3Btn];
+    for (let i = 0; i < jBtns.length; i++) {
+      if (i < junctions.length) {
+        jBtns[i].style.display = "inline-block";
+        jBtns[i].textContent = `J${i + 1}: ${junctions[i].mode.toUpperCase()}`;
+        jBtns[i].style.borderColor = junctions[i].mode === "short" ? "#38bdf8" : "#475569";
+      } else {
+        jBtns[i].style.display = "none";
+      }
+    }
+
+    const showContinue = LEVEL_CONFIG[level].pauses;
+    continueBtn.style.display = showContinue ? "inline-block" : "none";
     continueBtn.disabled = raceState !== "decision";
     continueBtn.style.opacity = raceState === "decision" ? "1" : "0.5";
   }
 
   function toggleJunction(index) {
+    if (index < 0 || index >= junctions.length) return;
     if (raceState !== "racing" && raceState !== "decision") return;
     const j = junctions[index];
     if (j.locked) return;
@@ -170,21 +218,17 @@
     raceState = "racing";
     decisionIndex = -1;
     winnerText = "";
-    junctions[0].mode = "long";
-    junctions[0].locked = false;
-    junctions[0].decided = false;
-    junctions[1].mode = "long";
-    junctions[1].locked = false;
-    junctions[1].decided = false;
+    initJunctions(level);
 
+    const cfg = LEVEL_CONFIG[level];
     blueTrain.dist = 0;
-    blueTrain.speed = level === 1 ? 145 : 165;
+    blueTrain.speed = cfg.blueSpeed;
     blueTrain.x = 60;
     blueTrain.y = 190;
     blueTrain.angle = 0;
 
     redTrain.dist = 0;
-    redTrain.speed = level === 1 ? 129 : 148;
+    redTrain.speed = cfg.redSpeed;
     redTrain.x = 60;
     redTrain.y = 370;
     redTrain.angle = 0;
@@ -194,20 +238,26 @@
   }
 
   // Input handlers
+  l1Btn.addEventListener("click", () => resetRace(1));
+  l2Btn.addEventListener("click", () => {
+    if (level2Unlocked) resetRace(2);
+  });
   j1Btn.addEventListener("click", () => toggleJunction(0));
   j2Btn.addEventListener("click", () => toggleJunction(1));
+  j3Btn.addEventListener("click", () => toggleJunction(2));
   continueBtn.addEventListener("click", continueFromDecision);
-  restartBtn.addEventListener("click", resetRace);
+  restartBtn.addEventListener("click", () => resetRace(level));
 
   window.addEventListener("keydown", (e) => {
     if (e.key === "1") toggleJunction(0);
     else if (e.key === "2") toggleJunction(1);
+    else if (e.key === "3") toggleJunction(2);
     else if (e.key === " " || e.key === "Enter") {
       if (raceState === "decision") {
         e.preventDefault();
         continueFromDecision();
       }
-    } else if (e.key.toLowerCase() === "r") resetRace();
+    } else if (e.key.toLowerCase() === "r") resetRace(level);
   });
 
   canvas.addEventListener("click", (e) => {
@@ -244,24 +294,28 @@
     elapsed += dt;
     timerEl.textContent = `${elapsed.toFixed(1)}s`;
 
-    // Freeze both trains and clock at each junction decision
-    const entryLen = polylineLength(blueEntry);
-    const j1Len = polylineLength(junctions[0].mode === "short" ? j1Short : j1Long);
-    const midLen = polylineLength(blueMid);
-
-    if (!junctions[0].decided && blueTrain.dist >= entryLen) {
-      blueTrain.dist = entryLen;
-      raceState = "decision";
-      decisionIndex = 0;
-      updateHudButtons();
-      return;
-    }
-    if (!junctions[1].decided && blueTrain.dist >= entryLen + j1Len + midLen) {
-      blueTrain.dist = entryLen + j1Len + midLen;
-      raceState = "decision";
-      decisionIndex = 1;
-      updateHudButtons();
-      return;
+    // Handle turnout entry: lock branch as engine nose (+20px) enters junction;
+    // L1 pauses at junction while preserving remaining travel distance across rail joins
+    const segs = LEVEL_CONFIG[level].segments;
+    const engineNoseDist = blueTrain.dist + 20;
+    let accumDist = 0;
+    for (const s of segs) {
+      if (s.type === "turnout") {
+        const j = junctions[s.jIndex];
+        if (!j.locked && engineNoseDist >= accumDist) {
+          j.locked = true;
+        }
+        if (LEVEL_CONFIG[level].pauses && !j.decided && blueTrain.dist >= accumDist) {
+          raceState = "decision";
+          decisionIndex = s.jIndex;
+          updateHudButtons();
+          return;
+        }
+        const activePts = j.mode === "short" ? s.short : s.long;
+        accumDist += polylineLength(activePts);
+      } else {
+        accumDist += polylineLength(s.pts);
+      }
     }
 
     // Move trains
@@ -463,8 +517,12 @@
     drawGrid();
 
     // Inactive blue branches (dimmed dashed)
-    drawTrack(junctions[0].mode === "short" ? j1Long : j1Short, "#1e3a5f", 6, true);
-    drawTrack(junctions[1].mode === "short" ? j2Long : j2Short, "#1e3a5f", 6, true);
+    for (const s of LEVEL_CONFIG[level].segments) {
+      if (s.type === "turnout") {
+        const j = junctions[s.jIndex];
+        drawTrack(j.mode === "short" ? s.long : s.short, "#1e3a5f", 6, true);
+      }
+    }
 
     // Active blue track (highlighted selected rail)
     drawTrack(getBluePath(), "#38bdf8", 10, false, "#38bdf8");
@@ -477,8 +535,9 @@
     drawFinishStripe();
 
     // Junction switches
-    drawJunctionSwitch(junctions[0]);
-    drawJunctionSwitch(junctions[1]);
+    for (const j of junctions) {
+      drawJunctionSwitch(j);
+    }
 
     // Trains
     drawTrain(blueTrain, "#0284c7", "#bae6fd");
