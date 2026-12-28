@@ -151,6 +151,13 @@
     { x: 900, y: 370 },
   ];
 
+  // Maintenance carts for Level 3: two carts on separate shortcuts (J1 and J3) with staggered cycles.
+  // Longer rails are always clear.
+  const maintenanceCarts = [
+    { jIndex: 0, x1: 185, x2: 265, y: 190, speed: 1.8, phase: 0, x: 225 },
+    { jIndex: 2, x1: 665, x2: 745, y: 190, speed: 1.8, phase: Math.PI, x: 705 },
+  ];
+
   // Train state
   const blueTrain = {
     dist: 0,
@@ -479,6 +486,23 @@
     redTrain.y = redPos.y;
     redTrain.angle = redPos.angle;
 
+    // Level 3: update staggered maintenance carts on shortcuts & check collisions
+    if (level === 3) {
+      for (const cart of maintenanceCarts) {
+        const t = 0.5 + 0.5 * Math.sin(elapsed * cart.speed + cart.phase);
+        cart.x = cart.x1 + (cart.x2 - cart.x1) * t;
+        if (
+          junctions[cart.jIndex].mode === "short" &&
+          Math.abs(blueTrain.y - cart.y) < 14 &&
+          Math.abs(blueTrain.x - cart.x) < 28
+        ) {
+          raceState = "lost";
+          winnerText = "CRASH! Hit maintenance cart—Retry!";
+          return;
+        }
+      }
+    }
+
     // Check shared finish stripe using train nose position
     const blueNose = blueTrain.x + 20 * Math.cos(blueTrain.angle);
     const redNose = redTrain.x + 20 * Math.cos(redTrain.angle);
@@ -621,6 +645,30 @@
     ctx.restore();
   }
 
+  function drawMaintenanceCart(cart) {
+    ctx.save();
+    ctx.translate(cart.x, cart.y);
+
+    // Hazard cart body
+    ctx.fillStyle = "#f59e0b";
+    ctx.strokeStyle = "#fef08a";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.roundRect(-14, -9, 28, 18, 4);
+    ctx.fill();
+    ctx.stroke();
+
+    // Hazard beacon
+    ctx.fillStyle = "#0f172a";
+    ctx.fillRect(-6, -6, 12, 12);
+    ctx.fillStyle = "#ef4444";
+    ctx.beginPath();
+    ctx.arc(0, 0, 3.5, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.restore();
+  }
+
   function drawTrain(train, bodyColor, accentColor) {
     ctx.save();
     ctx.translate(train.x, train.y);
@@ -729,6 +777,13 @@
         accumDist += polylineLength(j.mode === "short" ? s.short : s.long);
       } else {
         accumDist += polylineLength(s.pts);
+      }
+    }
+
+    // Level 3 maintenance carts on shortcuts
+    if (level === 3) {
+      for (const cart of maintenanceCarts) {
+        drawMaintenanceCart(cart);
       }
     }
 
