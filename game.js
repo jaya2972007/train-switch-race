@@ -471,8 +471,27 @@
       }
     }
 
-    // Move trains
-    blueTrain.dist += blueTrain.speed * dt;
+    // Level 3: update staggered maintenance carts on shortcuts;
+    // stop Blue engine on sprite overlap until cart clears, while Rival keeps moving
+    let blueBlocked = false;
+    if (level === 3) {
+      for (const cart of maintenanceCarts) {
+        const t = 0.5 + 0.5 * Math.sin(elapsed * cart.speed + cart.phase);
+        cart.x = cart.x1 + (cart.x2 - cart.x1) * t;
+        if (
+          junctions[cart.jIndex].mode === "short" &&
+          Math.abs(blueTrain.y - cart.y) < 20 &&
+          Math.abs(blueTrain.x - cart.x) < 34
+        ) {
+          blueBlocked = true;
+        }
+      }
+    }
+
+    // Move trains (Rival keeps moving even when Blue is delayed by a cart)
+    if (!blueBlocked) {
+      blueTrain.dist += blueTrain.speed * dt;
+    }
     redTrain.dist += redTrain.speed * dt;
 
     const bluePath = getBluePath();
@@ -485,23 +504,6 @@
     redTrain.x = redPos.x;
     redTrain.y = redPos.y;
     redTrain.angle = redPos.angle;
-
-    // Level 3: update staggered maintenance carts on shortcuts & check collisions
-    if (level === 3) {
-      for (const cart of maintenanceCarts) {
-        const t = 0.5 + 0.5 * Math.sin(elapsed * cart.speed + cart.phase);
-        cart.x = cart.x1 + (cart.x2 - cart.x1) * t;
-        if (
-          junctions[cart.jIndex].mode === "short" &&
-          Math.abs(blueTrain.y - cart.y) < 14 &&
-          Math.abs(blueTrain.x - cart.x) < 28
-        ) {
-          raceState = "lost";
-          winnerText = "CRASH! Hit maintenance cart—Retry!";
-          return;
-        }
-      }
-    }
 
     // Check shared finish stripe using train nose position
     const blueNose = blueTrain.x + 20 * Math.cos(blueTrain.angle);
