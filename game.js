@@ -31,6 +31,8 @@
   let elapsed = 0;
   let raceState = "racing"; // "racing" | "decision" | "won" | "lost" | "tie"
   let decisionIndex = -1; // 0 for J1, 1 for J2
+  let boostUsed = false;
+  let boostTimer = 0;
   let winnerText = "";
   let lastTime = performance.now();
 
@@ -716,12 +718,20 @@
     updateHudButtons();
   }
 
+  function activateBoost() {
+    if (raceState !== "racing" || boostUsed) return;
+    boostUsed = true;
+    boostTimer = 3.0;
+  }
+
   function resetRace(targetLevel = level) {
     level = targetLevel;
     levelEl.textContent = String(level);
     elapsed = 0;
     raceState = "racing";
     decisionIndex = -1;
+    boostUsed = false;
+    boostTimer = 0;
     winnerText = "";
     initJunctions(level);
 
@@ -772,6 +782,9 @@
       if (raceState === "decision") {
         e.preventDefault();
         continueFromDecision();
+      } else if (e.key === " " && raceState === "racing") {
+        e.preventDefault();
+        activateBoost();
       }
     } else if (e.key.toLowerCase() === "r") resetRace(level);
   });
@@ -805,6 +818,8 @@
 
     if (raceState === "decision") {
       continueFromDecision();
+    } else if (raceState === "racing") {
+      activateBoost();
     }
   });
 
@@ -813,6 +828,9 @@
 
     elapsed += dt;
     timerEl.textContent = `${elapsed.toFixed(1)}s`;
+    if (boostTimer > 0) {
+      boostTimer = Math.max(0, boostTimer - dt);
+    }
 
     // Handle turnout entry: lock branch as engine nose (+20px) enters junction;
     // L1 pauses at junction while preserving remaining travel distance across rail joins
@@ -869,7 +887,8 @@
 
     // Move trains (Rival keeps moving even when Blue is delayed by a cart)
     if (!blueBlocked) {
-      blueTrain.dist += blueTrain.speed * dt;
+      const currentBlueSpeed = boostTimer > 0 ? blueTrain.speed * 1.4 : blueTrain.speed;
+      blueTrain.dist += currentBlueSpeed * dt;
     }
     redTrain.dist += redTrain.speed * dt;
 
@@ -1257,11 +1276,17 @@
     drawTrain(blueTrain, "#0284c7", "#bae6fd");
     drawTrain(redTrain, "#dc2626", "#fecaca");
 
-    // Labels
+    // Labels & boost status
     ctx.fillStyle = "#38bdf8";
     ctx.font = "bold 13px system-ui, sans-serif";
     ctx.textAlign = "left";
-    ctx.fillText("BLUE (YOU)", 20, 165);
+    const boostLabel =
+      boostTimer > 0
+        ? `BLUE (YOU) ⚡ BOOST ${boostTimer.toFixed(1)}s`
+        : boostUsed
+        ? "BLUE (YOU) — BOOST USED"
+        : "BLUE (YOU) — SPACE/TAP FOR +40% BOOST";
+    ctx.fillText(boostLabel, 20, 165);
 
     ctx.fillStyle = "#ef4444";
     ctx.fillText("RED (RIVAL)", 20, 345);
