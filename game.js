@@ -797,6 +797,7 @@
       else if (level === 2 && level3Unlocked) resetRace(3);
       else if (level === 3 && level4Unlocked) resetRace(4);
       else if (level === 4 && level5Unlocked) resetRace(5);
+      else if (level === 5) resetRace(1);
       else resetRace(level);
       return;
     }
@@ -941,6 +942,8 @@
       } else if (level === 4 && !level5Unlocked) {
         level5Unlocked = true;
         winnerText = `BLUE WINS! Level 5 Unlocked! (+${shortcutPts} + ${finishBonus}${cleanTag})`;
+      } else if (level === 5) {
+        winnerText = `ALL 5 LEVELS COMPLETE! Final Score: ${score}`;
       } else {
         winnerText = `BLUE WINS! +${shortcutPts} (${shortCount}x100) + ${finishBonus} finish${cleanTag}`;
       }
@@ -1196,6 +1199,8 @@
         ? "Click anywhere to start Level 4, or press R to Retry Level 3"
         : raceState === "won" && level === 4 && level5Unlocked
         ? "Click anywhere to start Level 5, or press R to Retry Level 4"
+        : raceState === "won" && level === 5
+        ? "Click anywhere or press R to Replay from Level 1"
         : raceState === "lost"
         ? "Click anywhere or press R to Retry"
         : "Click anywhere or press R to race again";
