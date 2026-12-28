@@ -175,7 +175,7 @@
     5: {
       pauses: false,
       blueSpeed: 210,
-      redSpeed: 192,
+      redSpeed: 196,
       junctions: [
         { id: 1, x: 130, y: 190 },
         { id: 2, x: 310, y: 190 },
@@ -221,7 +221,7 @@
   function initJunctions(lvl) {
     junctions = LEVEL_CONFIG[lvl].junctions.map((j, idx) => ({
       id: j.id,
-      mode: lvl === 4 && idx === 3 ? "short" : "long",
+      mode: (lvl === 4 || lvl === 5) && idx === 3 ? "short" : "long",
       locked: false,
       decided: false,
       x: j.x,
@@ -333,7 +333,7 @@
     5: {
       pauses: false,
       blueSpeed: 210,
-      redSpeed: 192,
+      redSpeed: 196,
       junctions: [
         { id: 1, x: 130, y: 190 },
         { id: 2, x: 310, y: 190 },
@@ -459,7 +459,7 @@
     5: {
       pauses: false,
       blueSpeed: 210,
-      redSpeed: 192,
+      redSpeed: 196,
       junctions: [
         { id: 1, x: 130, y: 190 },
         { id: 2, x: 310, y: 190 },
@@ -599,7 +599,7 @@
     5: {
       pauses: false,
       blueSpeed: 210,
-      redSpeed: 192,
+      redSpeed: 196,
       junctions: [
         { id: 1, x: 130, y: 190 },
         { id: 2, x: 310, y: 190 },
@@ -695,9 +695,9 @@
     if (j.locked) return;
     j.mode = j.mode === "short" ? "long" : "short";
 
-    // Level 4: switches 2 (index 1) and 4 (index 3) are linked in opposite directions.
+    // Level 4 & 5: switches 2 (index 1) and 4 (index 3) are linked in opposite directions.
     // Locking an already-occupied route (e.g. J2) does not freeze the future point (J4).
-    if (level === 4 && (index === 1 || index === 3)) {
+    if ((level === 4 || level === 5) && (index === 1 || index === 3)) {
       const partnerIndex = index === 1 ? 3 : 1;
       const partner = junctions[partnerIndex];
       if (!partner.locked) {
@@ -838,10 +838,10 @@
       }
     }
 
-    // Level 3 & 4: update staggered maintenance carts on shortcuts;
+    // Level 3, 4 & 5: update staggered maintenance carts on shortcuts;
     // stop Blue engine on sprite overlap until cart clears, while Rival keeps moving
     let blueBlocked = false;
-    if (level === 3 || level === 4) {
+    if (level === 3 || level === 4 || level === 5) {
       const cartRanges =
         level === 3
           ? [
@@ -1180,6 +1180,10 @@
 
   function render() {
     ctx.clearRect(0, 0, W, H);
+    if (level === 5) {
+      ctx.fillStyle = "#050814";
+      ctx.fillRect(0, 0, W, H);
+    }
     drawGrid();
 
     // Inactive blue branches (dimmed dashed)
@@ -1214,13 +1218,13 @@
       }
     }
 
-    // Level 4: visible cable linking switches 2 and 4 + preview arrows on both affected rails
-    if (level === 4 && junctions.length >= 4) {
+    // Level 4 & 5: visible cable linking switches 2 and 4 + preview arrows on both affected rails
+    if ((level === 4 || level === 5) && junctions.length >= 4) {
       const j2 = junctions[1];
       const j4 = junctions[3];
-      const segs4 = LEVEL_CONFIG[4].segments;
-      const j2Seg = segs4.find((s) => s.type === "turnout" && s.jIndex === 1);
-      const j4Seg = segs4.find((s) => s.type === "turnout" && s.jIndex === 3);
+      const segsL = LEVEL_CONFIG[level].segments;
+      const j2Seg = segsL.find((s) => s.type === "turnout" && s.jIndex === 1);
+      const j4Seg = segsL.find((s) => s.type === "turnout" && s.jIndex === 3);
       if (j2Seg) drawSegmentArrow(j2.mode === "short" ? j2Seg.short : j2Seg.long, "#c084fc");
       if (j4Seg) drawSegmentArrow(j4.mode === "short" ? j4Seg.short : j4Seg.long, "#c084fc");
 
@@ -1240,8 +1244,8 @@
       ctx.restore();
     }
 
-    // Level 3 & 4 maintenance carts on shortcuts + downstream delay risk indicator
-    if (level === 3 || level === 4) {
+    // Level 3, 4 & 5 maintenance carts on shortcuts + downstream delay risk indicator
+    if (level === 3 || level === 4 || level === 5) {
       for (const cart of maintenanceCarts) {
         const j = junctions[cart.jIndex];
         const isDownstreamRisk = j && j.mode === "short" && blueTrain.x < j.x + 20;
