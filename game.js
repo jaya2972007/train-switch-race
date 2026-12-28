@@ -9,6 +9,7 @@
   const l2Btn = document.getElementById("l2Btn");
   const l3Btn = document.getElementById("l3Btn");
   const l4Btn = document.getElementById("l4Btn");
+  const l5Btn = document.getElementById("l5Btn");
   const j1Btn = document.getElementById("j1Btn");
   const j2Btn = document.getElementById("j2Btn");
   const j3Btn = document.getElementById("j3Btn");
@@ -25,6 +26,7 @@
   let level2Unlocked = false;
   let level3Unlocked = false;
   let level4Unlocked = false;
+  let level5Unlocked = false;
   let score = 0;
   let elapsed = 0;
   let raceState = "racing"; // "racing" | "decision" | "won" | "lost" | "tie"
@@ -132,6 +134,48 @@
       pauses: false,
       blueSpeed: 195,
       redSpeed: 178,
+      junctions: [
+        { id: 1, x: 130, y: 190 },
+        { id: 2, x: 310, y: 190 },
+        { id: 3, x: 490, y: 190 },
+        { id: 4, x: 670, y: 190 },
+      ],
+      segments: [
+        { type: "straight", pts: [{ x: 60, y: 190 }, { x: 130, y: 190 }] },
+        {
+          type: "turnout",
+          jIndex: 0,
+          short: [{ x: 130, y: 190 }, { x: 230, y: 190 }],
+          long: [{ x: 130, y: 190 }, { x: 155, y: 95 }, { x: 205, y: 95 }, { x: 230, y: 190 }],
+        },
+        { type: "straight", pts: [{ x: 230, y: 190 }, { x: 310, y: 190 }] },
+        {
+          type: "turnout",
+          jIndex: 1,
+          short: [{ x: 310, y: 190 }, { x: 410, y: 190 }],
+          long: [{ x: 310, y: 190 }, { x: 335, y: 95 }, { x: 385, y: 95 }, { x: 410, y: 190 }],
+        },
+        { type: "straight", pts: [{ x: 410, y: 190 }, { x: 490, y: 190 }] },
+        {
+          type: "turnout",
+          jIndex: 2,
+          short: [{ x: 490, y: 190 }, { x: 590, y: 190 }],
+          long: [{ x: 490, y: 190 }, { x: 515, y: 95 }, { x: 565, y: 95 }, { x: 590, y: 190 }],
+        },
+        { type: "straight", pts: [{ x: 590, y: 190 }, { x: 670, y: 190 }] },
+        {
+          type: "turnout",
+          jIndex: 3,
+          short: [{ x: 670, y: 190 }, { x: 770, y: 190 }],
+          long: [{ x: 670, y: 190 }, { x: 695, y: 95 }, { x: 745, y: 95 }, { x: 770, y: 190 }],
+        },
+        { type: "straight", pts: [{ x: 770, y: 190 }, { x: 900, y: 190 }] },
+      ],
+    },
+    5: {
+      pauses: false,
+      blueSpeed: 210,
+      redSpeed: 192,
       junctions: [
         { id: 1, x: 130, y: 190 },
         { id: 2, x: 310, y: 190 },
@@ -286,6 +330,48 @@
         { type: "straight", pts: [{ x: 770, y: 190 }, { x: 900, y: 190 }] },
       ],
     },
+    5: {
+      pauses: false,
+      blueSpeed: 210,
+      redSpeed: 192,
+      junctions: [
+        { id: 1, x: 130, y: 190 },
+        { id: 2, x: 310, y: 190 },
+        { id: 3, x: 490, y: 190 },
+        { id: 4, x: 670, y: 190 },
+      ],
+      segments: [
+        { type: "straight", pts: [{ x: 60, y: 190 }, { x: 130, y: 190 }] },
+        {
+          type: "turnout",
+          jIndex: 0,
+          short: [{ x: 130, y: 190 }, { x: 230, y: 190 }],
+          long: [{ x: 130, y: 190 }, { x: 155, y: 95 }, { x: 205, y: 95 }, { x: 230, y: 190 }],
+        },
+        { type: "straight", pts: [{ x: 230, y: 190 }, { x: 310, y: 190 }] },
+        {
+          type: "turnout",
+          jIndex: 1,
+          short: [{ x: 310, y: 190 }, { x: 410, y: 190 }],
+          long: [{ x: 310, y: 190 }, { x: 335, y: 95 }, { x: 385, y: 95 }, { x: 410, y: 190 }],
+        },
+        { type: "straight", pts: [{ x: 410, y: 190 }, { x: 490, y: 190 }] },
+        {
+          type: "turnout",
+          jIndex: 2,
+          short: [{ x: 490, y: 190 }, { x: 590, y: 190 }],
+          long: [{ x: 490, y: 190 }, { x: 515, y: 95 }, { x: 565, y: 95 }, { x: 590, y: 190 }],
+        },
+        { type: "straight", pts: [{ x: 590, y: 190 }, { x: 670, y: 190 }] },
+        {
+          type: "turnout",
+          jIndex: 3,
+          short: [{ x: 670, y: 190 }, { x: 770, y: 190 }],
+          long: [{ x: 670, y: 190 }, { x: 695, y: 95 }, { x: 745, y: 95 }, { x: 770, y: 190 }],
+        },
+        { type: "straight", pts: [{ x: 770, y: 190 }, { x: 900, y: 190 }] },
+      ],
+    },
   };
 
   const redTrain = {
@@ -332,6 +418,48 @@
       pauses: false,
       blueSpeed: 195,
       redSpeed: 178,
+      junctions: [
+        { id: 1, x: 130, y: 190 },
+        { id: 2, x: 310, y: 190 },
+        { id: 3, x: 490, y: 190 },
+        { id: 4, x: 670, y: 190 },
+      ],
+      segments: [
+        { type: "straight", pts: [{ x: 60, y: 190 }, { x: 130, y: 190 }] },
+        {
+          type: "turnout",
+          jIndex: 0,
+          short: [{ x: 130, y: 190 }, { x: 230, y: 190 }],
+          long: [{ x: 130, y: 190 }, { x: 155, y: 95 }, { x: 205, y: 95 }, { x: 230, y: 190 }],
+        },
+        { type: "straight", pts: [{ x: 230, y: 190 }, { x: 310, y: 190 }] },
+        {
+          type: "turnout",
+          jIndex: 1,
+          short: [{ x: 310, y: 190 }, { x: 410, y: 190 }],
+          long: [{ x: 310, y: 190 }, { x: 335, y: 95 }, { x: 385, y: 95 }, { x: 410, y: 190 }],
+        },
+        { type: "straight", pts: [{ x: 410, y: 190 }, { x: 490, y: 190 }] },
+        {
+          type: "turnout",
+          jIndex: 2,
+          short: [{ x: 490, y: 190 }, { x: 590, y: 190 }],
+          long: [{ x: 490, y: 190 }, { x: 515, y: 95 }, { x: 565, y: 95 }, { x: 590, y: 190 }],
+        },
+        { type: "straight", pts: [{ x: 590, y: 190 }, { x: 670, y: 190 }] },
+        {
+          type: "turnout",
+          jIndex: 3,
+          short: [{ x: 670, y: 190 }, { x: 770, y: 190 }],
+          long: [{ x: 670, y: 190 }, { x: 695, y: 95 }, { x: 745, y: 95 }, { x: 770, y: 190 }],
+        },
+        { type: "straight", pts: [{ x: 770, y: 190 }, { x: 900, y: 190 }] },
+      ],
+    },
+    5: {
+      pauses: false,
+      blueSpeed: 210,
+      redSpeed: 192,
       junctions: [
         { id: 1, x: 130, y: 190 },
         { id: 2, x: 310, y: 190 },
@@ -468,6 +596,48 @@
         { type: "straight", pts: [{ x: 770, y: 190 }, { x: 900, y: 190 }] },
       ],
     },
+    5: {
+      pauses: false,
+      blueSpeed: 210,
+      redSpeed: 192,
+      junctions: [
+        { id: 1, x: 130, y: 190 },
+        { id: 2, x: 310, y: 190 },
+        { id: 3, x: 490, y: 190 },
+        { id: 4, x: 670, y: 190 },
+      ],
+      segments: [
+        { type: "straight", pts: [{ x: 60, y: 190 }, { x: 130, y: 190 }] },
+        {
+          type: "turnout",
+          jIndex: 0,
+          short: [{ x: 130, y: 190 }, { x: 230, y: 190 }],
+          long: [{ x: 130, y: 190 }, { x: 155, y: 95 }, { x: 205, y: 95 }, { x: 230, y: 190 }],
+        },
+        { type: "straight", pts: [{ x: 230, y: 190 }, { x: 310, y: 190 }] },
+        {
+          type: "turnout",
+          jIndex: 1,
+          short: [{ x: 310, y: 190 }, { x: 410, y: 190 }],
+          long: [{ x: 310, y: 190 }, { x: 335, y: 95 }, { x: 385, y: 95 }, { x: 410, y: 190 }],
+        },
+        { type: "straight", pts: [{ x: 410, y: 190 }, { x: 490, y: 190 }] },
+        {
+          type: "turnout",
+          jIndex: 2,
+          short: [{ x: 490, y: 190 }, { x: 590, y: 190 }],
+          long: [{ x: 490, y: 190 }, { x: 515, y: 95 }, { x: 565, y: 95 }, { x: 590, y: 190 }],
+        },
+        { type: "straight", pts: [{ x: 590, y: 190 }, { x: 670, y: 190 }] },
+        {
+          type: "turnout",
+          jIndex: 3,
+          short: [{ x: 670, y: 190 }, { x: 770, y: 190 }],
+          long: [{ x: 670, y: 190 }, { x: 695, y: 95 }, { x: 745, y: 95 }, { x: 770, y: 190 }],
+        },
+        { type: "straight", pts: [{ x: 770, y: 190 }, { x: 900, y: 190 }] },
+      ],
+    },
   };
       }
       remaining -= segLen;
@@ -497,6 +667,9 @@
     l4Btn.disabled = !level4Unlocked;
     l4Btn.style.opacity = level4Unlocked ? "1" : "0.5";
     l4Btn.style.borderColor = level === 4 ? "#38bdf8" : "#475569";
+    l5Btn.disabled = !level5Unlocked;
+    l5Btn.style.opacity = level5Unlocked ? "1" : "0.5";
+    l5Btn.style.borderColor = level === 5 ? "#38bdf8" : "#475569";
 
     const jBtns = [j1Btn, j2Btn, j3Btn, j4Btn];
     for (let i = 0; i < jBtns.length; i++) {
@@ -580,6 +753,9 @@
   l4Btn.addEventListener("click", () => {
     if (level4Unlocked) resetRace(4);
   });
+  l5Btn.addEventListener("click", () => {
+    if (level5Unlocked) resetRace(5);
+  });
   j1Btn.addEventListener("click", () => toggleJunction(0));
   j2Btn.addEventListener("click", () => toggleJunction(1));
   j3Btn.addEventListener("click", () => toggleJunction(2));
@@ -605,6 +781,7 @@
       if (level === 1 && level2Unlocked) resetRace(2);
       else if (level === 2 && level3Unlocked) resetRace(3);
       else if (level === 3 && level4Unlocked) resetRace(4);
+      else if (level === 4 && level5Unlocked) resetRace(5);
       else resetRace(level);
       return;
     }
@@ -736,6 +913,9 @@
       } else if (level === 3 && !level4Unlocked) {
         level4Unlocked = true;
         winnerText = `BLUE WINS! Level 4 Unlocked! (+${shortcutPts} + ${finishBonus} bonus)`;
+      } else if (level === 4 && !level5Unlocked) {
+        level5Unlocked = true;
+        winnerText = `BLUE WINS! Level 5 Unlocked! (+${shortcutPts} + ${finishBonus} bonus)`;
       } else {
         winnerText = `BLUE WINS! +${shortcutPts} (${shortCount}x100) + ${finishBonus} finish`;
       }
@@ -989,6 +1169,8 @@
         ? "Click anywhere to start Level 3, or press R to Retry Level 2"
         : raceState === "won" && level === 3 && level4Unlocked
         ? "Click anywhere to start Level 4, or press R to Retry Level 3"
+        : raceState === "won" && level === 4 && level5Unlocked
+        ? "Click anywhere to start Level 5, or press R to Retry Level 4"
         : raceState === "lost"
         ? "Click anywhere or press R to Retry"
         : "Click anywhere or press R to race again";
